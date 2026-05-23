@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>版权审核原型 | Claude for Legal Workflow</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="版权审核工作台">
+        <div>
+          <p class="eyebrow">Claude for legal prototype</p>
+          <h1>版权审核工作台</h1>
+        </div>
+        <div class="status-strip" aria-label="审核状态">
+          <span class="status-dot"></span>
+          <span>本地原型</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="intake-panel" aria-label="输入区">
+          <div class="panel-heading">
+            <h2>材料录入</h2>
+            <button class="icon-button" id="loadSample" title="载入示例" aria-label="载入示例">
+              <span aria-hidden="true">↺</span>
+            </button>
+          </div>
+
+          <label class="field">
+            <span>作品类型</span>
+            <select id="workType">
+              <option value="营销文案">营销文案</option>
+              <option value="图片/海报">图片/海报</option>
+              <option value="视频脚本">视频脚本</option>
+              <option value="软件代码">软件代码</option>
+              <option value="课程/出版物">课程/出版物</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>拟使用方式</span>
+            <select id="useCase">
+              <option value="商业发布">商业发布</option>
+              <option value="内部培训">内部培训</option>
+              <option value="社媒传播">社媒传播</option>
+              <option value="产品内嵌">产品内嵌</option>
+              <option value="研究评论">研究评论</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>目标法域</span>
+            <select id="jurisdiction">
+              <option value="中国大陆">中国大陆</option>
+              <option value="美国">美国</option>
+              <option value="欧盟">欧盟</option>
+              <option value="跨境">跨境</option>
+            </select>
+          </label>
+
+          <fieldset class="checks">
+            <legend>审核重点</legend>
+            <label><input type="checkbox" value="权属链条" checked> 权属链条</label>
+            <label><input type="checkbox" value="授权范围" checked> 授权范围</label>
+            <label><input type="checkbox" value="第三方素材" checked> 第三方素材</label>
+            <label><input type="checkbox" value="合理使用/法定许可"> 合理使用/法定许可</label>
+            <label><input type="checkbox" value="AI 生成内容"> AI 生成内容</label>
+          </fieldset>
+
+          <label class="field text-field">
+            <span>待审核内容或事实摘要</span>
+            <textarea id="material" spellcheck="false"></textarea>
+          </label>
+
+          <div class="button-row">
+            <button class="primary-button" id="runReview">生成审核</button>
+            <button class="secondary-button" id="clearReview">清空</button>
+          </div>
+        </aside>
+
+        <section class="review-panel" aria-label="审核结果">
+          <div class="tabs" role="tablist" aria-label="结果视图">
+            <button class="tab active" data-view="memo" role="tab" aria-selected="true">备忘录</button>
+            <button class="tab" data-view="matrix" role="tab" aria-selected="false">风险矩阵</button>
+            <button class="tab" data-view="prompt" role="tab" aria-selected="false">Claude 指令</button>
+          </div>
+
+          <div class="result-grid">
+            <section class="score-card" aria-label="风险评分">
+              <div class="score-visual">
+                <div class="score-ring" id="scoreRing">
+                  <span id="scoreValue">--</span>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">overall risk</p>
+                <h2 id="riskLabel">等待审核</h2>
+                <p id="riskSummary">录入材料后生成版权风险画像、证据缺口和处理建议。</p>
+              </div>
+            </section>
+
+            <section class="view active-view" id="memoView">
+              <div class="section-heading">
+                <h2>版权审核备忘录</h2>
+                <button class="icon-button" id="copyMemo" title="复制备忘录" aria-label="复制备忘录">
+                  <span aria-hidden="true">□</span>
+                </button>
+              </div>
+              <div id="memoOutput" class="memo-output empty-state">
+                <p>还没有生成结果。</p>
+              </div>
+            </section>
+
+            <section class="view" id="matrixView">
+              <h2>风险矩阵</h2>
+              <div id="riskMatrix" class="risk-matrix"></div>
+            </section>
+
+            <section class="view" id="promptView">
+              <h2>Claude for legal 指令模板</h2>
+              <pre id="promptOutput" class="prompt-box"></pre>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+    <script src="app.js"></script>
+  </body>
+</html>
